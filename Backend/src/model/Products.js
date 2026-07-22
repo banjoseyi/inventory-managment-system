@@ -1,9 +1,9 @@
 const mongoose = require("mongoose");
-const { type } = require("node:os");
+
 
 const productSchema = new mongoose.Schema({
     name: {
-        types: String,
+        type: String,
         required: [true, "Name required"],
         trim: true
     },
@@ -15,16 +15,15 @@ const productSchema = new mongoose.Schema({
     price: {
         type: Number,
         required: [true, "Price is required"],
-        trim: true
+        min: [0, "Price cannot be negative"]
     },
     quantity: {
         type: Number,
         required: [true, "Quantity is required"],
         min: [0, "Quantity cannot be negative"],
         default: 0,
-        trim: true
     },
-    suppliers: {
+    supplier: {
         name: {
             type: String,
             required: [true, "Supplier's Name is required"],
@@ -39,10 +38,14 @@ const productSchema = new mongoose.Schema({
     tags: {
         type: [String],
         index: true
+    },
+    message: {
+        type: String,
+        trim: true
     }
 }, {
     timestamps: true
 });
 
 
-module.export = mongoose.model("products", productSchema);
+module.exports = mongoose.model("products", productSchema);
